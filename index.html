@@ -3,101 +3,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Someone Very Special ❤️</title>
+<title>For Someone Special ❤️</title>
 
 <style>
 
 body{
     margin:0;
+    padding:0;
     overflow:hidden;
     font-family:Arial, sans-serif;
-    background:linear-gradient(135deg,#ffd6e0,#ffe9ec);
+    background:linear-gradient(135deg,#ffdce5,#fff5f7);
+    display:flex;
+    justify-content:center;
+    align-items:center;
     height:100vh;
+    text-align:center;
     color:#444;
 }
 
-h1{
-    text-align:center;
-    margin-top:20px;
-    color:#ff3f6c;
-    font-size:40px;
-}
-
-#info{
-    text-align:center;
-    font-size:20px;
-    margin-top:10px;
-}
-
-#game{
-    position:relative;
-    width:100%;
-    height:85vh;
-}
-
-#boy{
-    position:absolute;
-    font-size:60px;
-    left:50%;
-    top:75%;
-    transition:0.08s;
-}
-
-.love{
-    position:absolute;
-    font-size:40px;
-    animation:fall 5s linear forwards;
-}
-
-.sad{
-    position:absolute;
-    font-size:40px;
-    animation:fall 5s linear forwards;
-}
-
-@keyframes fall{
-    from{
-        transform:translateY(-100px);
-    }
-    to{
-        transform:translateY(100vh);
-    }
-}
-
-#final{
-    display:none;
-    position:absolute;
-    top:50%;
-    left:50%;
-    transform:translate(-50%,-50%);
-    width:85%;
+.container{
+    width:90%;
     max-width:700px;
     background:white;
+    padding:40px;
     border-radius:30px;
-    padding:30px;
-    text-align:center;
-    box-shadow:0 15px 40px rgba(0,0,0,0.2);
-    animation:popup 0.6s ease;
+    box-shadow:0 15px 40px rgba(0,0,0,0.15);
+    position:relative;
+    animation:fadeIn 1.2s ease;
 }
 
-@keyframes popup{
-    from{
-        transform:translate(-50%,-50%) scale(0.7);
-        opacity:0;
-    }
-    to{
-        transform:translate(-50%,-50%) scale(1);
-        opacity:1;
-    }
+h1{
+    color:#ff4f7b;
+    font-size:42px;
+    margin-bottom:10px;
 }
 
-#final h2{
-    color:#ff3f6c;
-    font-size:38px;
-}
-
-#final p{
-    font-size:19px;
+p{
+    font-size:20px;
     line-height:1.9;
 }
 
@@ -117,22 +59,36 @@ button:hover{
     transform:scale(1.05);
 }
 
-.hearts{
+.heart{
     position:absolute;
-    font-size:30px;
-    animation:floatUp 4s linear infinite;
-    opacity:0.8;
+    color:#ff5c8a;
+    animation:float 6s linear infinite;
+    opacity:0.7;
 }
 
-@keyframes floatUp{
+@keyframes float{
     from{
-        transform:translateY(100vh);
-        opacity:0;
+        transform:translateY(100vh) scale(0.5);
     }
     to{
-        transform:translateY(-120px);
-        opacity:1;
+        transform:translateY(-120vh) scale(1.2);
     }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+#message2,
+#message3{
+    display:none;
 }
 
 </style>
@@ -140,55 +96,83 @@ button:hover{
 
 <body>
 
-<h1>❤️ A Small Surprise For You ❤️</h1>
+<div class="container">
 
-<div id="info">
-    Collect Hearts ❤️ and avoid Sad Clouds ☁️ <br>
-    Hearts Collected: <span id="score">0</span>/15
-</div>
+    <div id="message1">
 
-<div id="game">
+        <h1>❤️ Hey You ❤️</h1>
 
-    <div id="boy">🥺</div>
+        <p>
+            Before you continue...<br><br>
 
-    <div id="final">
+            I just wanted to say that<br>
+            you are genuinely one of the most beautiful parts of my life 🌸<br><br>
 
-        <h2>💖 Message For You 💖</h2>
+            Not just because of your smile...<br>
+            but because of your heart ❤️
+        </p>
+
+        <button onclick="next1()">
+            Continue ✨
+        </button>
+
+    </div>
+
+    <div id="message2">
+
+        <h1>💌 Small Truth 💌</h1>
 
         <p>
 
-            Hey Beautiful ❤️<br><br>
+            Sometimes I may not express things perfectly 🥺<br><br>
 
-            Sometimes I may not say things perfectly,<br>
-            but please know that you truly mean a lot to me 🌸<br><br>
-
-            Your smile makes normal days feel special ✨<br>
-            Your care makes life feel peaceful 💕<br><br>
-
-            Thank you for being patient with me,<br>
-            supporting me,<br>
-            and staying beside me ❤️<br><br>
+            But I truly appreciate you,<br>
+            respect you,<br>
+            and care about your feelings ❤️<br><br>
 
             <b>Gujarati 🇮🇳</b><br>
-            "તમે મારી જિંદગીનો સૌથી સુંદર ભાગ છો ❤️"<br><br>
+            "તમે મારી જિંદગીમાં બહુ ખાસ છો ❤️"<br><br>
 
             <b>Hindi 🇮🇳</b><br>
-            "आपकी मुस्कान सच में मेरे दिन को अच्छा बना देती है 💖"<br><br>
+            "आप सच में मेरी जिंदगी को बेहतर बनाते हो 💖"<br><br>
 
             <b>Marathi 🇮🇳</b><br>
-            "तू माझ्यासाठी खूप खास आहेस ❤️"<br><br>
-
-            I respect you deeply,<br>
-            care about your feelings,<br>
-            and genuinely appreciate having you in my life 🌸<br><br>
-
-            No matter what happens,<br>
-            I always want to see you happy ❤️
+            "तू माझ्यासाठी खूप महत्त्वाची आहेस ❤️"
 
         </p>
 
-        <button onclick="showLove()">
-            Click Here 💌
+        <button onclick="next2()">
+            One More Thing 👀
+        </button>
+
+    </div>
+
+    <div id="message3">
+
+        <h1>🌸 Final Message 🌸</h1>
+
+        <p>
+
+            Thank you for your care,<br>
+            your patience,<br>
+            your presence,<br>
+            and all the little things you do ❤️<br><br>
+
+            Even ordinary moments feel special with you ✨<br><br>
+
+            And honestly...<br>
+            seeing you smile is one of my favorite things in the world 💖<br><br>
+
+            So this page is just a small reminder that:<br><br>
+
+            <b>You are appreciated.<br>
+            You are respected.<br>
+            And you are very special ❤️</b>
+
+        </p>
+
+        <button onclick="surprise()">
+            Final Surprise 🎁
         </button>
 
     </div>
@@ -197,98 +181,19 @@ button:hover{
 
 <script>
 
-const boy = document.getElementById("boy");
-const game = document.getElementById("game");
-const scoreText = document.getElementById("score");
-const finalBox = document.getElementById("final");
+function next1(){
 
-let score = 0;
-
-document.addEventListener("mousemove",(e)=>{
-    boy.style.left = e.clientX + "px";
-});
-
-document.addEventListener("touchmove",(e)=>{
-    boy.style.left = e.touches[0].clientX + "px";
-});
-
-function createObject(type){
-
-    const obj = document.createElement("div");
-
-    obj.classList.add(type);
-
-    obj.innerHTML = type === "love" ? "❤️" : "☁️";
-
-    obj.style.left = Math.random() * (window.innerWidth - 60) + "px";
-
-    game.appendChild(obj);
-
-    const check = setInterval(()=>{
-
-        const o = obj.getBoundingClientRect();
-        const b = boy.getBoundingClientRect();
-
-        if(
-            o.bottom > b.top &&
-            o.left < b.right &&
-            o.right > b.left
-        ){
-
-            if(type === "love"){
-
-                score++;
-                scoreText.innerText = score;
-
-                if(score >= 15){
-                    winGame();
-                }
-
-            }else{
-
-                score = Math.max(0, score - 1);
-                scoreText.innerText = score;
-
-                boy.innerHTML = "😢";
-
-                setTimeout(()=>{
-                    boy.innerHTML = "🥺";
-                },400);
-            }
-
-            obj.remove();
-            clearInterval(check);
-        }
-
-    },50);
-
-    setTimeout(()=>{
-        obj.remove();
-        clearInterval(check);
-    },5000);
+    document.getElementById("message1").style.display="none";
+    document.getElementById("message2").style.display="block";
 }
 
-function winGame(){
+function next2(){
 
-    finalBox.style.display = "block";
-
-    for(let i=0;i<25;i++){
-
-        const heart = document.createElement("div");
-
-        heart.classList.add("hearts");
-
-        heart.innerHTML = "💖";
-
-        heart.style.left = Math.random()*100 + "vw";
-
-        heart.style.animationDuration = (3 + Math.random()*3) + "s";
-
-        document.body.appendChild(heart);
-    }
+    document.getElementById("message2").style.display="none";
+    document.getElementById("message3").style.display="block";
 }
 
-function showLove(){
+function surprise(){
 
     document.body.innerHTML = `
 
@@ -298,53 +203,62 @@ function showLove(){
         justify-content:center;
         align-items:center;
         flex-direction:column;
-        text-align:center;
-        background:linear-gradient(135deg,#ffd6e0,#fff0f3);
-        padding:20px;
+        background:linear-gradient(135deg,#ffdce5,#fff5f7);
         font-family:Arial;
+        text-align:center;
+        padding:20px;
+        color:#444;
     ">
 
-        <h1 style="font-size:60px;color:#ff3f6c;">
-            ❤️ Thank You ❤️
+        <h1 style="
+            font-size:65px;
+            color:#ff4f7b;
+            margin-bottom:20px;
+        ">
+            ❤️✨
         </h1>
 
         <p style="
-            font-size:24px;
-            max-width:750px;
-            line-height:1.9;
-            color:#444;
+            font-size:28px;
+            line-height:2;
+            max-width:850px;
         ">
 
-            Thank you for being part of my life 🌸<br><br>
+            No big reason.<br><br>
 
-            You are appreciated more than words can explain 💖<br><br>
+            Just wanted to remind you that<br>
+            you are deeply valued 🌸<br><br>
 
-            I hope your days are always filled with happiness,<br>
-            peace,<br>
-            smiles,<br>
-            and lots of love ❤️<br><br>
-
-            Stay happy always ✨
+            And no matter how busy life gets...<br>
+            your happiness will always matter to me ❤️
 
         </p>
 
-        <div style="font-size:70px;">
-            💖 🌸 ❤️ ✨ 💕 🥺
+        <div style="font-size:70px;margin-top:20px;">
+            💖 🌸 ✨ ❤️ 💕
         </div>
 
     </div>
+
     `;
 }
 
-setInterval(()=>{
+for(let i=0;i<25;i++){
 
-    if(Math.random() > 0.35){
-        createObject("love");
-    }else{
-        createObject("sad");
-    }
+    const heart=document.createElement("div");
 
-},700);
+    heart.classList.add("heart");
+
+    heart.innerHTML="💖";
+
+    heart.style.left=Math.random()*100+"vw";
+
+    heart.style.fontSize=(20+Math.random()*30)+"px";
+
+    heart.style.animationDuration=(4+Math.random()*5)+"s";
+
+    document.body.appendChild(heart);
+}
 
 </script>
 
