@@ -3,27 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Escape The Angry GF 😭❤️</title>
+<title>For Someone Very Special ❤️</title>
 
 <style>
+
 body{
     margin:0;
     overflow:hidden;
     font-family:Arial, sans-serif;
-    background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+    background:linear-gradient(135deg,#ffd6e0,#ffe9ec);
     height:100vh;
+    color:#444;
 }
 
 h1{
     text-align:center;
-    color:#ff3366;
-    margin-top:15px;
+    margin-top:20px;
+    color:#ff3f6c;
+    font-size:40px;
 }
 
 #info{
     text-align:center;
     font-size:20px;
-    color:#333;
+    margin-top:10px;
 }
 
 #game{
@@ -34,25 +37,25 @@ h1{
 
 #boy{
     position:absolute;
-    font-size:55px;
+    font-size:60px;
     left:50%;
-    top:70%;
+    top:75%;
     transition:0.08s;
-}
-
-.angry{
-    position:absolute;
-    font-size:45px;
-    animation:drop 5s linear forwards;
 }
 
 .love{
     position:absolute;
     font-size:40px;
-    animation:drop 5s linear forwards;
+    animation:fall 5s linear forwards;
 }
 
-@keyframes drop{
+.sad{
+    position:absolute;
+    font-size:40px;
+    animation:fall 5s linear forwards;
+}
+
+@keyframes fall{
     from{
         transform:translateY(-100px);
     }
@@ -67,60 +70,127 @@ h1{
     top:50%;
     left:50%;
     transform:translate(-50%,-50%);
+    width:85%;
+    max-width:700px;
     background:white;
+    border-radius:30px;
     padding:30px;
-    border-radius:25px;
-    width:330px;
     text-align:center;
-    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
+    animation:popup 0.6s ease;
+}
+
+@keyframes popup{
+    from{
+        transform:translate(-50%,-50%) scale(0.7);
+        opacity:0;
+    }
+    to{
+        transform:translate(-50%,-50%) scale(1);
+        opacity:1;
+    }
+}
+
+#final h2{
+    color:#ff3f6c;
+    font-size:38px;
+}
+
+#final p{
+    font-size:19px;
+    line-height:1.9;
 }
 
 button{
-    padding:12px 22px;
+    margin-top:20px;
+    padding:14px 28px;
     border:none;
-    border-radius:25px;
-    background:#ff4d6d;
+    border-radius:40px;
+    background:#ff4f7b;
     color:white;
-    font-size:16px;
+    font-size:18px;
     cursor:pointer;
+    transition:0.3s;
 }
 
 button:hover{
     transform:scale(1.05);
 }
+
+.hearts{
+    position:absolute;
+    font-size:30px;
+    animation:floatUp 4s linear infinite;
+    opacity:0.8;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+    to{
+        transform:translateY(-120px);
+        opacity:1;
+    }
+}
+
 </style>
 </head>
 
 <body>
 
-<h1>🎮 Escape The Angry GF 😭❤️</h1>
+<h1>❤️ A Small Surprise For You ❤️</h1>
 
 <div id="info">
-    Avoid Angry Faces 😡 and collect Hearts ❤️ <br>
-    Hearts: <span id="score">0</span>/15
+    Collect Hearts ❤️ and avoid Sad Clouds ☁️ <br>
+    Hearts Collected: <span id="score">0</span>/15
 </div>
 
 <div id="game">
 
-    <div id="boy">🏃‍♂️</div>
+    <div id="boy">🥺</div>
 
     <div id="final">
-        <h2>MISSION COMPLETE ❤️</h2>
+
+        <h2>💖 Message For You 💖</h2>
 
         <p>
-            You survived the girlfriend anger level 😭<br><br>
 
-            Dear Love,<br>
-            I know I messed up...<br>
-            My mistake was bigger than my brain capacity 🥲<br><br>
+            Hey Beautiful ❤️<br><br>
 
-            But I really care about you ❤️<br>
-            Please forgive your loyal idiot 💖
+            Sometimes I may not say things perfectly,<br>
+            but please know that you truly mean a lot to me 🌸<br><br>
+
+            Your smile makes normal days feel special ✨<br>
+            Your care makes life feel peaceful 💕<br><br>
+
+            Thank you for being patient with me,<br>
+            supporting me,<br>
+            and staying beside me ❤️<br><br>
+
+            <b>Gujarati 🇮🇳</b><br>
+            "તમે મારી જિંદગીનો સૌથી સુંદર ભાગ છો ❤️"<br><br>
+
+            <b>Hindi 🇮🇳</b><br>
+            "आपकी मुस्कान सच में मेरे दिन को अच्छा बना देती है 💖"<br><br>
+
+            <b>Marathi 🇮🇳</b><br>
+            "तू माझ्यासाठी खूप खास आहेस ❤️"<br><br>
+
+            I respect you deeply,<br>
+            care about your feelings,<br>
+            and genuinely appreciate having you in my life 🌸<br><br>
+
+            No matter what happens,<br>
+            I always want to see you happy ❤️
+
         </p>
 
-        <button onclick="alert('She smiled 😭❤️')">
-            Forgive Him
+        <button onclick="showLove()">
+            Click Here 💌
         </button>
+
     </div>
 
 </div>
@@ -133,16 +203,13 @@ const scoreText = document.getElementById("score");
 const finalBox = document.getElementById("final");
 
 let score = 0;
-let x = window.innerWidth / 2;
 
 document.addEventListener("mousemove",(e)=>{
-    x = e.clientX;
-    boy.style.left = x + "px";
+    boy.style.left = e.clientX + "px";
 });
 
 document.addEventListener("touchmove",(e)=>{
-    x = e.touches[0].clientX;
-    boy.style.left = x + "px";
+    boy.style.left = e.touches[0].clientX + "px";
 });
 
 function createObject(type){
@@ -151,7 +218,7 @@ function createObject(type){
 
     obj.classList.add(type);
 
-    obj.innerHTML = type === "love" ? "❤️" : "😡";
+    obj.innerHTML = type === "love" ? "❤️" : "☁️";
 
     obj.style.left = Math.random() * (window.innerWidth - 60) + "px";
 
@@ -169,6 +236,7 @@ function createObject(type){
         ){
 
             if(type === "love"){
+
                 score++;
                 scoreText.innerText = score;
 
@@ -177,14 +245,15 @@ function createObject(type){
                 }
 
             }else{
-                score = Math.max(0, score - 2);
+
+                score = Math.max(0, score - 1);
                 scoreText.innerText = score;
 
-                boy.innerHTML = "💀";
+                boy.innerHTML = "😢";
 
                 setTimeout(()=>{
-                    boy.innerHTML = "🏃‍♂️";
-                },500);
+                    boy.innerHTML = "🥺";
+                },400);
             }
 
             obj.remove();
@@ -200,15 +269,79 @@ function createObject(type){
 }
 
 function winGame(){
+
     finalBox.style.display = "block";
+
+    for(let i=0;i<25;i++){
+
+        const heart = document.createElement("div");
+
+        heart.classList.add("hearts");
+
+        heart.innerHTML = "💖";
+
+        heart.style.left = Math.random()*100 + "vw";
+
+        heart.style.animationDuration = (3 + Math.random()*3) + "s";
+
+        document.body.appendChild(heart);
+    }
+}
+
+function showLove(){
+
+    document.body.innerHTML = `
+
+    <div style="
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        flex-direction:column;
+        text-align:center;
+        background:linear-gradient(135deg,#ffd6e0,#fff0f3);
+        padding:20px;
+        font-family:Arial;
+    ">
+
+        <h1 style="font-size:60px;color:#ff3f6c;">
+            ❤️ Thank You ❤️
+        </h1>
+
+        <p style="
+            font-size:24px;
+            max-width:750px;
+            line-height:1.9;
+            color:#444;
+        ">
+
+            Thank you for being part of my life 🌸<br><br>
+
+            You are appreciated more than words can explain 💖<br><br>
+
+            I hope your days are always filled with happiness,<br>
+            peace,<br>
+            smiles,<br>
+            and lots of love ❤️<br><br>
+
+            Stay happy always ✨
+
+        </p>
+
+        <div style="font-size:70px;">
+            💖 🌸 ❤️ ✨ 💕 🥺
+        </div>
+
+    </div>
+    `;
 }
 
 setInterval(()=>{
 
-    if(Math.random() > 0.4){
+    if(Math.random() > 0.35){
         createObject("love");
     }else{
-        createObject("angry");
+        createObject("sad");
     }
 
 },700);
